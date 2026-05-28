@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía Visual de Animaciones — Mobile First</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,800;0,9..144,900;1,9..144,800;1,9..144,900&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="hero">
+    <span class="tag">CSS · MOBILE FIRST</span>
+    <h1>Guía Visual de <em>Animaciones</em></h1>
+    <p>
+      <code>@keyframes</code> permite definir transformaciones a lo largo del tiempo,
+      mientras que el enfoque <code>Mobile First</code> construye la interfaz desde la
+      pantalla más pequeña hacia arriba.
+    </p>
+  </header>
+
+  <!-- ============== SECCIÓN 01: ANIMACIONES ============== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <div>
+        <h2>animation</h2>
+        <p>Define cómo y cuándo un elemento cambia sus propiedades en el tiempo.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+
+    <!-- fade-in -->
+    <div class="card">
+      <div class="card-label">opacity · fade</div>
+      <div class="demo demo-fade">
+        <div class="box b1">1</div>
+        <div class="box b2">2</div>
+        <div class="box b3">3</div>
+      </div>
+    </div>
+
+    <!-- slide -->
+    <div class="card">
+      <div class="card-label">transform: translateX · slide</div>
+      <div class="demo demo-slide">
+        <div class="box b1">1</div>
+        <div class="box b2">2</div>
+        <div class="box b3">3</div>
+      </div>
+    </div>
+
+    <!-- pulse -->
+    <div class="card">
+      <div class="card-label">transform: scale · pulse</div>
+      <div class="demo demo-pulse">
+        <div class="box b1">1</div>
+        <div class="box b2">2</div>
+        <div class="box b3">3</div>
+      </div>
+    </div>
+
+    <!-- rotate -->
+    <div class="card">
+      <div class="card-label">transform: rotate · spin</div>
+      <div class="demo demo-rotate">
+        <div class="box b1">1</div>
+        <div class="box b2">2</div>
+        <div class="box b3">3</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============== SECCIÓN 02: MOBILE FIRST ============== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <div>
+        <h2>mobile-first</h2>
+        <p>Diseña primero para móvil y escala con <code>min-width</code> hacia pantallas mayores.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid">
+
+    <!-- escalado de breakpoints -->
+    <div class="card">
+      <div class="card-label">progressive · breakpoints</div>
+      <div class="demo">
+        <div class="device device-sm">
+          <div class="device-screen">
+            <div class="row"></div>
+            <div class="row b"></div>
+            <div class="row c"></div>
+          </div>
+        </div>
+        <div class="device device-md">
+          <div class="device-screen">
+            <div class="row"></div>
+            <div class="row b"></div>
+            <div class="row c"></div>
+            <div class="row"></div>
+          </div>
+        </div>
+        <div class="device device-lg">
+          <div class="device-screen">
+            <div class="row"></div>
+            <div class="row b"></div>
+            <div class="row c"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- min-width media queries -->
+    <div class="card">
+      <div class="card-label">@media (min-width)</div>
+      <div class="demo">
+        <pre class="code-block"><span class="com">/* base: móvil */</span>
+.grid { <span class="key">grid-template-columns</span>: <span class="val">1fr</span>; }
+
+<span class="key">@media</span> (<span class="val">min-width: 720px</span>) {
+  .grid { <span class="key">grid-template-columns</span>: <span class="val">1fr 1fr</span>; }
+}</pre>
+      </div>
+    </div>
+
+    <!-- unidades fluidas -->
+    <div class="card">
+      <div class="card-label">fluid · clamp() %</div>
+      <div class="demo">
+        <div class="fluid-wrap">
+          <span class="label">width: clamp(40%, 60vw, 90%)</span>
+          <div class="fluid-bar"></div>
+          <span class="label">font-size: clamp(1rem, 4vw, 2rem)</span>
+          <div class="fluid-bar" style="animation-delay: 0.4s;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- viewport meta -->
+    <div class="card">
+      <div class="card-label">meta name="viewport"</div>
+      <div class="demo">
+        <pre class="code-block"><span class="com">!-- siempre en el head --</span>
+<span class="key">meta</span>
+  <span class="val">name</span>=<span class="val">"viewport"</span>
+  <span class="val">content</span>=<span class="val">"width=device-width,</span>
+           <span class="val">initial-scale=1.0"</span></pre>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="foot">
+    Bitácora · <strong>Animaciones Mobile First</strong> · construida primero para móvil
+  </footer>
+
+</body>
+</html>
